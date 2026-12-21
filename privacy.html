@@ -443,6 +443,26 @@ th { background: #f3f5f7; }
 </main>
 <script>
   document.getElementById('current-year').textContent = new Date().getFullYear();
+
+  const bahasaHeading = document.getElementById('bahasa-indonesia');
+  const englishTitle = 'Privacy Policy — Gem';
+  const bahasaTitle = 'Kebijakan Privasi — Gem';
+
+  function updateTitle() {
+    const title = bahasaHeading.getBoundingClientRect().top <= window.innerHeight / 2
+      ? bahasaTitle
+      : englishTitle;
+    if (document.title !== title) {
+      document.title = title;
+    }
+  }
+
+  document.title = window.location.hash === '#bahasa-indonesia' ? bahasaTitle : englishTitle;
+  window.addEventListener('scroll', updateTitle, { passive: true });
+  window.addEventListener('hashchange', function () {
+    window.requestAnimationFrame(updateTitle);
+  });
+  window.requestAnimationFrame(updateTitle);
 </script>
 </body>
 </html>
