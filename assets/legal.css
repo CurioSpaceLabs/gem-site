@@ -1,0 +1,65 @@
+body.legal { background: var(--white); }
+.doc-head { background: var(--quartz); border-bottom: 1px solid var(--rule); padding-block: 48px 32px; }
+.doc-head h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem); letter-spacing: -0.02em; margin-bottom: 24px; }
+.doc-tools { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+.lang { display: inline-flex; }
+.lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--lapis); font-weight: 600; text-decoration: none; background: var(--white); }
+.lang a + a { border-left: 0; }
+.lang a[aria-current="true"] { background: var(--lapis); color: var(--white); }
+.print { display: none; min-height: 44px; padding: 8px 0; background: none; border: 0; color: var(--lapis); font: 600 1.0625rem var(--text); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.js .print { display: inline-block; }
+
+/* Without JavaScript both languages show in sequence. With it, one at a time. */
+.js[data-lang="en"] [data-doc="id"], .js[data-lang="id"] [data-doc="en"] { display: none; }
+
+.doc { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; padding-block: 48px 96px; }
+.toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow: auto; overscroll-behavior: contain; font-size: 1rem; line-height: 1.35; padding: 4px; }
+.toc summary { font: 700 1.05rem var(--display); cursor: pointer; padding: 8px 0; }
+.toc ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.toc a { display: block; padding: 7px 0 7px 14px; border-left: 2px solid var(--rule); text-decoration: none; color: var(--ink-soft); }
+.toc a:hover { color: var(--ink); border-left-color: var(--ink-soft); }
+.toc a[aria-current="true"] { color: var(--lapis); border-left-color: var(--lapis); font-weight: 700; }
+@media (min-width: 901px) { .toc summary { pointer-events: none; list-style: none; } .toc summary::-webkit-details-marker { display: none; } }
+
+article { max-width: 72ch; min-width: 0; }
+article h2 { font-size: clamp(1.35rem, 1.15rem + .7vw, 1.7rem); margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--rule); letter-spacing: -0.005em; }
+article h3 { font-size: 1.125rem; margin: 2rem 0 .75rem; }
+article h2 strong, article h3 strong { font-weight: inherit; }
+article > .meta { font-size: 1.0625rem; color: var(--ink-soft); }
+article ul, article ol { padding-left: 1.35em; margin: 0 0 1.25rem; }
+article li { margin: .5rem 0; padding-left: .2em; }
+article li > ul { margin: .5rem 0 1rem; }
+article li::marker { color: var(--lapis); font-weight: 700; }
+.anchor { margin-left: .4em; font-family: var(--text); text-decoration: none; color: var(--ink-soft); opacity: 0; }
+h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .anchor { display: none; } }
+
+table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.75rem; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); }
+th { border-bottom: 2px solid var(--ink); }
+@media (max-width: 900px) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--rule); padding: 4px 16px; }
+  .toc[open] { padding-bottom: 16px; }
+}
+@media (max-width: 640px) {
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { border-top: 2px solid var(--ink); padding: 8px 0; }
+  td { border: 0; padding: 6px 0; }
+  td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--ink-soft); }
+}
+
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 10; }
+.to-top[hidden] { display: none; }
+
+@media print {
+  .site-header, .site-footer, .toc, .doc-tools, .to-top, .skip, .anchor { display: none !important; }
+  .doc { display: block; padding: 0; }
+  .doc-head { background: none; border: 0; padding: 0; }
+  .wrap { padding: 0; }
+  body { font-size: 11pt; }
+  article { max-width: none; }
+  h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
